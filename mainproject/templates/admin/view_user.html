@@ -1,0 +1,37 @@
+{% extends 'admin/adminhome.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table>
+    <tr>
+        <td>name/td>
+        <td>photo</td>
+        <td>login</td>
+        <td>email</td>
+        <td>phone</td>
+        <td>place</td>
+        <td>district</td>
+        <td>blood_grp</td>
+        <td>area</td>
+    </tr>
+       </tr>
+ {% for i in data %}
+    <tr>
+        <td>{{ i.name }}</td>
+        <td>{{ i.photo }}</td>
+        <td>{{ i.email }}</td>
+        <td>{{ i.phone }}</td>
+        <td>{{ i.place }}</td>
+        <td>{{ i.district }}</td>
+        <td>{{ i.blood_grp }}</td>
+        <td>{{ i.area }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}

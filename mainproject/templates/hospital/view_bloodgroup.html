@@ -1,0 +1,147 @@
+{% extends 'hospital/hospitalhome.html' %}
+{% block body %}<html>
+<head>
+    <title>View Blood Groups</title>
+
+    <style>
+{#        body {#}
+{#            font-family: Arial, sans-serif;#}
+{#            background-color: #f4f6f9;#}
+{#            margin: 0;#}
+{#            padding: 40px;#}
+{#        }#}
+
+        h2 {
+            text-align: center;
+            color: #c0392b;
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            width: 85%;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: #3498db;
+        }
+
+        .edit-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            color: #888;
+        }
+          .message {
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    </style>
+</head>
+<body>
+ {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+<h2>Blood Group List</h2>
+
+<div class="table-container">
+<table>
+    <tr>
+        <th>Blood Group</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Bank</th>
+        <th>Action</th>
+    </tr>
+
+    {% if data %}
+        {% for i in data %}
+        <tr>
+            <td>{{ i.blood_grp }}</td>
+            <td>{{ i.quantity }}</td>
+<td>
+    {% if i.quantity == "0" %}
+        <span style="color:red; font-weight:bold;">Out of Stock</span>
+    {% else %}
+        <span style="color:green; font-weight:bold;">In Stock</span>
+    {% endif %}
+</td>            <td>{{ i.BANK.name }}</td>
+            <td>
+                <a href="/myapp/hospital_edit_bloodgrp/{{ i.id }}" class="btn edit-btn">Edit</a>
+                <a href="/myapp/hospital_delete_bloodgrp/{{ i.id }}" class="btn delete-btn">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="5" class="no-data">No blood group records available</td>
+        </tr>
+    {% endif %}
+</table>
+</div>
+
+</body>
+</html>
+{% endblock %}

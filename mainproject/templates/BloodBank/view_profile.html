@@ -1,0 +1,73 @@
+{% extends 'BloodBank/home.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Bank Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+{#            padding: 30px;#}
+        }
+        .profile-container {
+            background: #fff;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        h2 {
+            text-align: center;
+            color: #1f2937;
+        }
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #3b82f6;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #2563eb;
+        }
+         .message {
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+<div class="profile-container">
+    <h2>Blood Bank Profile</h2>
+
+    <p><strong>Name:</strong> {{ bank.name }}</p>
+    <p><strong>Phone:</strong> {{ bank.phone }}</p>
+    <p><strong>Email:</strong> {{ bank.email }}</p>
+    <p><strong>Location:</strong> {{ bank.location }}</p>
+
+    <a href="/myapp/bloodbank_update_profile_get/" class="btn">Edit Profile</a>
+    <a href="/myapp/bloodbank_change_password/" class="btn">Change Password</a>
+</div>
+
+</body>
+</html>
+{% endblock %}

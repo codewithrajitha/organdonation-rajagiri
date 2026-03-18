@@ -1,0 +1,55 @@
+{% extends 'admin/adminhome.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Patient Details</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>Hospital</th>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Photo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>
+                                <strong>{{ i.HOSPITAL.name }}</strong><br>
+                                <small class="text-muted">{{ i.HOSPITAL.phone }}</small>
+                            </td>
+                            <td>{{ i.date }}</td>
+                            <td>{{ i.name }}</td>
+                            <td>{{ i.email }}</td>
+                            <td>{{ i.phone }}</td>
+                            <td class="text-center">
+                                <img src="{{ i.photo.url }}"
+                                     alt="Photo"
+                                     class="img-thumbnail"
+                                     style="width: 80px; height: 80px; object-fit: cover;">
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">
+                                No records available
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'admin/adminhome.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Blood Bank Details</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>Hospital</th>
+                            <th>Blood Bank Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>
+                                <strong>{{ i.HOSPITAL.name }}</strong><br>
+                                <small class="text-muted">{{ i.HOSPITAL.phone }}</small>
+                            </td>
+
+                            <td>{{ i.name }}</td>
+
+                            <td>{{ i.phone }}</td>
+
+                            <td>
+                                <a href="mailto:{{ i.email }}">
+                                    {{ i.email }}
+                                </a>
+                            </td>
+
+                            <td>{{ i.location }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                No blood banks available
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

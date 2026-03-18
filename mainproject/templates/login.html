@@ -1,0 +1,254 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title></title>#}
+{#</head>#}
+{#<body>#}
+{#    <form class="login-box" action="/myapp/login_post/" method="post">#}
+{#    <h2>Login</h2>#}
+{#     <label>Username</label>#}
+{#    <input type="text" placeholder="Username" name="username" required><br>#}
+{#     <label>Password</label>#}
+{#    <input type="password" placeholder="Password"  name="password" required><br>#}
+{#    <button type="submit">Login</button>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | Jeevan Daan – Organ & Blood Donation</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4b0082 0%, #8b0000 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle heartbeat wave background */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.06)" fill-opacity="1" d="M0,160L48,176C96,192,192,224,288,224C384,224,480,192,576,176C672,160,768,160,864,176C960,192,1056,224,1152,224C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x bottom;
+      animation: wave 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes wave {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-1440px); }
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(30, 20, 60, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 100, 100, 0.25);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(139, 0, 0, 0.45);
+      position: relative;
+      z-index: 2;
+    }
+
+    .header {
+      background: linear-gradient(135deg, rgba(139,0,0,0.8), rgba(75,0,130,0.7));
+      padding: 3rem 2.2rem 2.2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .lifeline {
+      position: absolute;
+      top: 50%;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff4d4d, #ff9999, #ff4d4d, transparent);
+      opacity: 0.6;
+      transform: translateY(-50%);
+      animation: pulse-line 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-line {
+      0%, 100% { opacity: 0.4; transform: scaleX(0.85) translateY(-50%); }
+      50%      { opacity: 0.9; transform: scaleX(1.05) translateY(-50%); }
+    }
+
+    .heart-icon {
+      font-size: 4.2rem;
+      color: #ff4d4d;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 0 20px rgba(255, 77, 77, 0.7));
+      animation: heartbeat-glow 2.8s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat-glow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255,77,77,0.7)); }
+      50%      { transform: scale(1.14); filter: drop-shadow(0 0 35px rgba(255,77,77,1)); }
+    }
+
+    .header h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-top: 0.4rem;
+    }
+
+    .form-body {
+      padding: 2.8rem 2.6rem 3.4rem;
+    }
+
+    .form-group {
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.7rem;
+      font-weight: 500;
+      color: #ffdcdc;
+      font-size: 1rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 1.1rem 1.2rem 1.1rem 3.2rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255, 100, 100, 0.3);
+      border-radius: 14px;
+      color: white;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #ff4d4d;
+      box-shadow: 0 0 0 4px rgba(255, 77, 77, 0.25);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ff9999;
+      font-size: 1.4rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 1.3rem;
+      background: linear-gradient(90deg, #ff4d4d, #e60000);
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      box-shadow: 0 10px 30px rgba(255, 77, 77, 0.5);
+      transition: all 0.4s ease;
+    }
+
+    button:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 18px 45px rgba(230, 0, 0, 0.7);
+      background: linear-gradient(90deg, #e60000, #ff4d4d);
+    }
+
+    .extra-links {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.98rem;
+      color: #ffcccc;
+    }
+
+    .extra-links a {
+      color: #ff9999;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .extra-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .header h2 { font-size: 2rem; }
+      .heart-icon { font-size: 3.5rem; }
+      .form-body { padding: 2.2rem 1.8rem 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="header">
+      <div class="lifeline"></div>
+      <i class="fas fa-heart heart-icon"></i>
+      <h2>Jeevan Daan</h2>
+      <p>Organ & Blood – A Chain of Life</p>
+    </div>
+
+    <div class="form-body">
+      <form action="/myapp/login_post/" method="post">
+        <div class="form-group">
+          <label for="username">Username or Email</label>
+          <i class="fas fa-user input-icon"></i>
+          <input type="text" id="username" name="username" placeholder="Your identifier" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="password" name="password" placeholder="Your secure key" required>
+        </div>
+
+        <button type="submit">Enter the Chain of Life</button>
+      </form>
+
+     \
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% extends 'Bloodbank/home.html' %}
+{% block body %}
+
+<style>
+    .form-container {
+        width: 40%;
+        margin: 60px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    h2 {
+        color: #c0392b;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 80%;
+        padding: 8px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        text-align: center;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 14px;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn-update {
+        background-color: #3498db;
+        color: white;
+    }
+
+    .btn-update:hover {
+        background-color: #2980b9;
+    }
+
+    .current-stock {
+        font-weight: bold;
+        color: green;
+        margin-bottom: 10px;
+    }
+</style>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+<div class="form-container">
+
+    <h2>Update Quantity</h2>
+
+    <p><strong>Blood Group:</strong> {{ data.blood_grp }}</p>
+    <p class="current-stock">Current Stock: {{ data.quantity }}</p>
+
+    <form action="/myapp/bloodbank_update_quantity_post/" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ data.id }}">
+
+        <label>New Quantity</label><br>
+        <input type="number" name="quantity" min="0" required>
+
+        <br>
+        <button type="submit" class="btn btn-update">Update</button>
+    </form>
+
+</div>
+
+{% endblock %}

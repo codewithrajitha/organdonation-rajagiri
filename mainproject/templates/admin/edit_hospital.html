@@ -1,0 +1,186 @@
+{% extends 'admin/adminhome.html' %}
+{% block body %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Hospital</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+{#body {#}
+{#    margin: 0;#}
+{#    min-height: 100vh;#}
+{#    background: linear-gradient(#}
+{#        120deg,#}
+{#        rgba(30, 80, 120, 0.9),#}
+{#        rgba(40, 120, 90, 0.9)#}
+{#    );#}
+{#    display: flex;#}
+{#    justify-content: center;#}
+{#    align-items: center;#}
+{#    padding: 40px 0;#}
+{#}#}
+
+/* Smooth form look */
+form {
+    background: #ffffff;
+    width: 520px;
+    max-width: 95%;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+    margin: 40px auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 18px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 5px rgba(59,130,246,0.3);
+}
+
+input[type="submit"] {
+    background: linear-gradient(90deg, #2563eb, #1e40af);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+#map {
+    height: 300px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<form action="/myapp/admin_edit_hospital_post/" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<h2>Edit Hospital</h2>
+
+<input type="hidden" name="id" value="{{ i.id }}">
+
+<label>Username</label>
+<input type="text" name="username"
+value="{{ i.name }}"
+pattern="^[A-Za-z ]{3,30}$"
+required>
+
+<label>Email</label>
+<input type="email" name="Email"
+value="{{ i.email }}"
+required>
+
+<label>Phone</label>
+<input type="tel" name="phone"
+value="{{ i.phone }}"
+pattern="[6-9]{1}[0-9]{9}"
+required>
+
+<label>District</label>
+<input type="text" name="district"
+value="{{ i.district }}"
+pattern="^[A-Za-z ]{3,30}$"
+required>
+
+<label>Area</label>
+<input type="text" name="area"
+value="{{ i.area }}"
+pattern="^[A-Za-z0-9 ,.-]{3,50}$"
+required>
+
+<label>Place</label>
+<input type="text" name="place"
+value="{{ i.place }}"
+pattern="^[A-Za-z0-9 ,.-]{3,50}$"
+required>
+
+<label>Current Photo</label><br>
+<img src="{{ i.photo.url }}" alt="Hospital Photo">
+
+<label>Change Photo</label>
+<input type="file" name="photo" accept="image/*">
+
+<label>Select Location From Map</label>
+<div id="map"></div>
+
+<label>Latitude</label>
+<input type="text" id="latitude" name="latitude"
+value="{{ i.latitude }}"
+readonly required>
+
+<label>Longitude</label>
+<input type="text" id="longitude" name="longitude"
+value="{{ i.longitude }}"
+readonly required>
+
+<input type="submit" value="UPDATE">
+
+</form>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+var lat = parseFloat("{{ i.latitude|default:'20.5937' }}");
+var lng = parseFloat("{{ i.longitude|default:'78.9629' }}");
+
+var map = L.map('map').setView([lat, lng], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+var marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+
+map.on('click', function(e) {
+    marker.setLatLng(e.latlng);
+    document.getElementById("latitude").value = e.latlng.lat.toFixed(6);
+    document.getElementById("longitude").value = e.latlng.lng.toFixed(6);
+});
+
+marker.on('dragend', function() {
+    var position = marker.getLatLng();
+    document.getElementById("latitude").value = position.lat.toFixed(6);
+    document.getElementById("longitude").value = position.lng.toFixed(6);
+});
+</script>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'admin/adminhome.html' %}
+{% block body %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Send Reply</h5>
+                </div>
+
+                <div class="card-body">
+                    <form action="/myapp/admin_sendreply_post/" method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Reply</label>
+                            <textarea
+                                name="reply"
+                                class="form-control"
+                                placeholder="Enter your reply here..."
+                                rows="4"
+                                required></textarea>
+                        </div>
+
+                        <input type="hidden" value="{{ data.id }}" name="id">
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">
+                                Send Reply
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer text-center">
+                    <a href="javascript:history.back()" class="btn btn-sm btn-secondary">
+                        Back
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

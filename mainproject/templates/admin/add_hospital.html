@@ -1,0 +1,433 @@
+{% extends 'admin/adminhome.html' %}
+
+{% block body %}
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Roboto, sans-serif;
+    }
+    /* Map Container */
+#map {
+    height: 350px;
+    width: 100%;
+    margin: 15px 0 25px 0;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Smooth form look */
+form {
+    background: #ffffff;
+    width: 520px;
+    max-width: 95%;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+    margin: 40px auto;
+}
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1f2937;
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 0 0 18px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        transition: border-color 0.2s;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 5px rgba(59,130,246,0.3);
+    }
+
+    input[type="submit"] {
+        background: linear-gradient(90deg, #ff6a5b, #ff8978);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        padding: 12px;
+        margin-top: 10px;
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    input[type="submit"]:hover {
+        transform: translateY(-2px);
+        opacity: 0.95;
+    }
+
+    #map {
+        height: 320px;
+        width: 100%;
+        margin: 15px 0 20px 0;
+        border-radius: 10px;
+        border: 2px solid #e5e7eb;
+        background: #f3f4f6;
+    }
+
+    input[readonly] {
+        background-color: #f5f5f5;
+        cursor: default;
+    }
+
+    @media (max-width: 600px) {
+        form {
+            padding: 25px 18px;
+        }
+    }
+</style>
+
+<form action="/myapp/admin_add_hospital_POST/" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <h2>Add Hospital Details</h2>
+
+    <!-- Username -->
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username"
+           pattern="^[A-Za-z ]{3,30}$"
+           title="Only letters allowed (3-30 characters)"
+           required>
+
+    <!-- Password -->
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password"
+           pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$"
+           title="Minimum 8 characters, at least 1 uppercase, 1 lowercase, 1 number and 1 special character"
+           required>
+
+    <!-- Email -->
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email"
+           pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+           title="Enter valid email"
+           required>
+
+    <!-- Phone -->
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone"
+           pattern="[6-9]{1}[0-9]{9}"
+           title="Enter valid 10-digit Indian mobile number starting with 6-9"
+           required>
+
+    <!-- District -->
+    <label for="district">District</label>
+    <input type="text" id="district" name="district"
+           pattern="^[A-Za-z ]{3,30}$"
+           title="Only letters allowed"
+           required>
+
+    <!-- Area -->
+    <label for="area">Area</label>
+    <input type="text" id="area" name="area"
+           pattern="^[A-Za-z0-9 ,.-]{3,50}$"
+           title="Enter valid area"
+           required>
+
+    <!-- Place -->
+    <label for="place">Place</label>
+    <input type="text" id="place" name="place"
+           pattern="^[A-Za-z0-9 ,.-]{3,50}$"
+           title="Enter valid place"
+           required>
+
+    <!-- Photo -->
+    <label for="photo">Photo</label>
+    <input type="file" id="photo" name="photo"
+           accept="image/*"
+           required>
+
+    <!-- Map -->
+    <label>Select Location from Map</label>
+    <div id="map"></div>
+
+    <!-- Latitude -->
+    <label for="latitude">Latitude</label>
+    <input type="text" id="latitude" name="latitude"
+           readonly required>
+
+    <!-- Longitude -->
+    <label for="longitude">Longitude</label>
+    <input type="text" id="longitude" name="longitude"
+           readonly required>
+
+    <input type="submit" value="ADD">
+</form>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const defaultLat = 20.5937;
+    const defaultLng = 78.9629;
+
+    // Get existing values (if any)
+    const latInput = document.getElementById("latitude");
+    const lngInput = document.getElementById("longitude");
+
+    const initialLat = latInput.value ? parseFloat(latInput.value) : defaultLat;
+    const initialLng = lngInput.value ? parseFloat(lngInput.value) : defaultLng;
+
+    // Initialize Map
+    const map = L.map("map").setView([initialLat, initialLng], 6);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19
+    }).addTo(map);
+
+    // Marker
+    const marker = L.marker([initialLat, initialLng], {
+        draggable: true
+    }).addTo(map);
+
+    // Function to update fields
+    function updateFields(lat, lng) {
+        latInput.value = lat.toFixed(6);
+        lngInput.value = lng.toFixed(6);
+    }
+
+    // Set initial values
+    updateFields(initialLat, initialLng);
+
+    // Click on map
+    map.on("click", function (e) {
+        marker.setLatLng(e.latlng);
+        updateFields(e.latlng.lat, e.latlng.lng);
+    });
+
+    // Drag marker
+    marker.on("dragend", function () {
+        const position = marker.getLatLng();
+        updateFields(position.lat, position.lng);
+    });
+
+    // Fix rendering issues (simple version)
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 300);
+
+});
+</script>
+{% endblock %}
+
+{#{% extends 'admin/adminhome.html' %}#}
+{##}
+{##}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#<meta charset="UTF-8">#}
+{#<title>Add Hospital</title>#}
+{##}
+{#<!-- Leaflet CSS -->#}
+{#<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>#}
+{##}
+{#<style>#}
+{#* {#}
+{#    box-sizing: border-box;#}
+{#    font-family: "Segoe UI", Roboto, sans-serif;#}
+{#}#}
+{##}
+{#body {#}
+{#    min-height: 100vh;#}
+{#    background: linear-gradient(#}
+{#        120deg,#}
+{#        rgba(30, 80, 120, 0.9),#}
+{#        rgba(40, 120, 90, 0.9)#}
+{#    ),#}
+{#    url("https://images.unsplash.com/photo-1588776814546-1ffcf47267a5");#}
+{#    background-size: cover;#}
+{#    background-position: center;#}
+{##}
+{#}#}
+{##}
+{#form {#}
+{#    background: rgba(255, 255, 255, 0.96);#}
+{#    width: 500px;#}
+{#    padding: 40px;#}
+{#    border-radius: 18px;#}
+{#    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);#}
+{#}#}
+{##}
+{#h2 {#}
+{#    text-align: center;#}
+{#    margin-bottom: 25px;#}
+{#    color: #1f2937;#}
+{#}#}
+{##}
+{#label {#}
+{#    font-size: 14px;#}
+{#    font-weight: 600;#}
+{#    color: #374151;#}
+{#}#}
+{##}
+{#input {#}
+{#    width: 100%;#}
+{#    padding: 10px;#}
+{#    margin: 8px 0 18px;#}
+{#    border-radius: 8px;#}
+{#    border: 1px solid #ccc;#}
+{#    transition: 0.2s;#}
+{#}#}
+{##}
+{#input:focus {#}
+{#    outline: none;#}
+{#    border-color: #3b82f6;#}
+{#    box-shadow: 0 0 5px rgba(59,130,246,0.3);#}
+{#}#}
+{##}
+{#input[type="submit"] {#}
+{#    background: linear-gradient(90deg, #ff6a5b, #ff8978);#}
+{#    color: white;#}
+{#    font-weight: bold;#}
+{#    cursor: pointer;#}
+{#    border: none;#}
+{#    padding: 12px;#}
+{#}#}
+{##}
+{#input[type="submit"]:hover {#}
+{#    transform: translateY(-2px);#}
+{#}#}
+{##}
+{##map {#}
+{#    height: 300px;#}
+{#    margin-bottom: 20px;#}
+{#    border-radius: 10px;#}
+{#}#}
+{#</style>#}
+{#</head>#}
+{##}
+{#<body>#}
+{##}
+{#<form action="/myapp/admin_add_hospital_POST/" method="POST" enctype="multipart/form-data">#}
+{##}
+{#<h2>Add Hospital Details</h2>#}
+{##}
+{#<!-- Username -->#}
+{#<label>Username</label>#}
+{#<input type="text" name="username"#}
+{#pattern="^[A-Za-z ]{3,30}$"#}
+{#title="Only letters allowed (3-30 characters)"#}
+{#required>#}
+{##}
+{#<!-- Password -->#}
+{#<label>Password</label>#}
+{#<input type="password" name="password"#}
+{#pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$"#}
+{#title="Minimum 8 characters, at least 1 uppercase, 1 lowercase, 1 number and 1 special character"#}
+{#required>#}
+{##}
+{#<!-- Email -->#}
+{#<label>Email</label>#}
+{#<input type="email" name="email"#}
+{#pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"#}
+{#title="Enter valid email"#}
+{#required>#}
+{##}
+{#<!-- Phone -->#}
+{#<label>Phone</label>#}
+{#<input type="tel" name="phone"#}
+{#pattern="[6-9]{1}[0-9]{9}"#}
+{#title="Enter valid 10-digit Indian mobile number"#}
+{#required>#}
+{##}
+{#<!-- District -->#}
+{#<label>District</label>#}
+{#<input type="text" name="district"#}
+{#pattern="^[A-Za-z ]{3,30}$"#}
+{#title="Only letters allowed"#}
+{#required>#}
+{##}
+{#<!-- Area -->#}
+{#<label>Area</label>#}
+{#<input type="text" name="area"#}
+{#pattern="^[A-Za-z0-9 ,.-]{3,50}$"#}
+{#title="Enter valid area"#}
+{#required>#}
+{##}
+{#<!-- Place -->#}
+{#<label>Place</label>#}
+{#<input type="text" name="place"#}
+{#pattern="^[A-Za-z0-9 ,.-]{3,50}$"#}
+{#title="Enter valid place"#}
+{#required>#}
+{##}
+{#<!-- Photo -->#}
+{#<label>Photo</label>#}
+{#<input type="file" name="photo"#}
+{#accept="image/*"#}
+{#required>#}
+{##}
+{#<!-- Map -->#}
+{#<label>Select Location from Map</label>#}
+{#<div id="map"></div>#}
+{##}
+{#<!-- Latitude -->#}
+{#<label>Latitude</label>#}
+{#<input type="text" id="latitude" name="latitude"#}
+{#pattern="^-?\d{1,3}\.\d+$"#}
+{#readonly required>#}
+{##}
+{#<!-- Longitude -->#}
+{#<label>Longitude</label>#}
+{#<input type="text" id="longitude" name="longitude"#}
+{#pattern="^-?\d{1,3}\.\d+$"#}
+{#readonly required>#}
+{##}
+{#<input type="submit" value="ADD">#}
+{##}
+{#</form>#}
+{##}
+{#<!-- Leaflet JS -->#}
+{#<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>#}
+{##}
+{#<script>#}
+{#var defaultLat = 20.5937;#}
+{#var defaultLng = 78.9629;#}
+{##}
+{#var map = L.map('map').setView([defaultLat, defaultLng], 5);#}
+{##}
+{#L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {#}
+{#    attribution: '&copy; OpenStreetMap contributors'#}
+{#}).addTo(map);#}
+{##}
+{#var marker = L.marker([defaultLat, defaultLng], {draggable:true}).addTo(map);#}
+{##}
+{#map.on('click', function(e) {#}
+{#    marker.setLatLng(e.latlng);#}
+{#    document.getElementById("latitude").value = e.latlng.lat.toFixed(6);#}
+{#    document.getElementById("longitude").value = e.latlng.lng.toFixed(6);#}
+{#});#}
+{##}
+{#marker.on('dragend', function(e) {#}
+{#    var position = marker.getLatLng();#}
+{#    document.getElementById("latitude").value = position.lat.toFixed(6);#}
+{#    document.getElementById("longitude").value = position.lng.toFixed(6);#}
+{#});#}
+{#</script>#}
+{##}
+{#</body>#}
+{#</html>#}
+{##}
+{#{% endblock %}#}

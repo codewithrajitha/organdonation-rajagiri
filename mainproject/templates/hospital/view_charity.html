@@ -1,0 +1,170 @@
+{% extends 'hospital/hospitalhome.html' %}
+{% block body %}<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Charity Records</title>
+    <style>
+{#        body {#}
+{#            font-family: Arial, sans-serif;#}
+{#            background-color: #f4f6f9;#}
+{#            padding: 30px;#}
+{#        }#}
+
+        h2 {
+            text-align: center;
+            color: #c0392b;
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            width: 95%;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        img {
+            height: 80px;
+            border-radius: 5px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            color: white;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        .btn-edit {
+            background-color: #3498db;
+        }
+
+        .btn-edit:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-donate {
+            background-color: #27ae60;
+        }
+
+        .btn-donate:hover {
+            background-color: #1e8449;
+        }
+
+        @media screen and (max-width: 768px) {
+            table, th, td {
+                font-size: 14px;
+            }
+            img {
+                height: 60px;
+            }
+        }
+          .message {
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    </style>
+</head>
+<body>
+ {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+<h2>Charity Records</h2>
+
+<div class="table-container">
+    <table>
+        <tr>
+            <th>Hospital</th>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Amount</th>
+            <th>Photo</th>
+            <th>Actions</th>
+        </tr>
+
+        {% if data %}
+            {% for i in data %}
+            <tr>
+                <td>{{ i.HOSPITAL.name }}<br>{{ i.HOSPITAL.phone }}</td>
+                <td>{{ i.date }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.phone }}</td>
+               <td>₹ {{ i.amount }}</td>
+
+                <td>
+                    <img src="/media/{{ i.photo }}" alt="{{ i.name }}">
+                </td>
+                <td>
+                    <a href="/myapp/hospital_edit_charity_get/{{ i.id }}" class="btn btn-edit">Edit</a>
+                    <a href="/myapp/hospital_delete_charity/{{ i.id }}" class="btn btn-delete">Delete</a>
+                    <a href="/myapp/hospital_view_donations/{{ i.id }}" class="btn btn-donate">View Donations</a>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="7" style="text-align:center; padding:15px; color:gray;">No charity records found</td>
+            </tr>
+        {% endif %}
+    </table>
+</div>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,156 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Title</title>#}
+{#</head>#}
+{#<body>#}
+{#<table border="1">#}
+{#    <tr>#}
+{#        <th>User</th>#}
+{#        <th>Organ</th>#}
+{#        <th>Date</th>#}
+{#        <th>Message</th>#}
+{#        <th>Status</th>#}
+{#        <th>Actions</th>#}
+{#    </tr>#}
+{##}
+{#    {% for r in data %}#}
+{#    <tr>#}
+{#        <td>{{ r.USER.name }}</td>#}
+{#        <td>{{ r.ORGAN.organ_name }}</td>#}
+{#        <td>{{ r.date }}</td>#}
+{#        <td>{{ r.request }}</td>#}
+{#        <td>{{ r.status }}</td>#}
+{#    <td>#}
+{#        <a href="/myapp/accept_organ_request/{{ r.id }}">Accept</a>#}
+{#<a href="/myapp/reject_organ_request/{{ r.id }}">Reject</a>#}
+{#    </td>#}
+{#    </tr>#}
+{#    {% endfor %}#}
+{#</table>#}
+{#</body>#}
+{#</html>#}
+
+
+{% extends 'hospital/hospitalhome.html' %}
+{% block body %}
+<style>
+  .message {
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+</style>
+     {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <h3 class="mb-0 fw-bold text-dark">
+                    <i class="bi bi-heart-pulse-fill text-danger me-2"></i>
+                    Organ Requests
+                </h3>
+            </div>
+
+            {% if data %}
+            <!-- Responsive Table -->
+            <div class="card shadow border-0 rounded-4 overflow-hidden">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped align-middle mb-0">
+                            <thead class="bg-danger text-white">
+                                <tr>
+                                    <th scope="col" class="ps-4 py-3">User</th>
+                                    <th scope="col" class="py-3">Organ</th>
+                                    <th scope="col" class="py-3">Date</th>
+                                    <th scope="col" class="py-3">Message</th>
+                                    <th scope="col" class="py-3">Status</th>
+                                    <th scope="col" class="py-3 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for r in data %}
+                                <tr>
+                                    <td class="ps-4 fw-medium">{{ r.USER.name }}</td>
+                                    <td class="fw-medium">{{ r.ORGAN.organ_name }}</td>
+                                    <td class="text-muted">{{ r.date }}</td>
+                                    <td class="text-muted">
+                                        {{ r.request|truncatewords:15|default:"—" }}
+                                    </td>
+                                    <td>
+                                        {% if r.status == "Pending" %}
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                        {% elif r.status == "accepted" %}
+                                            <span class="badge bg-success">Accepted</span>
+                                        {% elif r.status == "rejected" %}
+                                            <span class="badge bg-danger">Rejected</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ r.status|title }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center">
+                                        {% if r.status == "Pending" %}
+                                            <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                                <a href="/myapp/accept_organ_request/{{ r.id }}"
+                                                   class="btn btn-sm btn-success px-3"
+                                                   onclick="return confirm('Accept this organ request?');">
+                                                    <i class="bi bi-check-lg me-1"></i>Accept
+                                                </a>
+
+                                                <a href="/myapp/reject_organ_request/{{ r.id }}"
+                                                   class="btn btn-sm btn-danger px-3"
+                                                   onclick="return confirm('Reject this organ request?');">
+                                                    <i class="bi bi-x-lg me-1"></i>Reject
+                                                </a>
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted fst-italic">Action completed</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- Empty State -->
+            <div class="text-center py-5 my-5 bg-light rounded-4 shadow-sm">
+                <div class="display-1 text-muted mb-4">
+                    <i class="bi bi-inbox"></i>
+                </div>
+                <h4 class="text-muted mb-3">No organ requests yet</h4>
+                <p class="text-muted mb-0">Requests from users will appear here once submitted.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Icons (for better icons) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Bootstrap 5 JS (optional but good for tooltips/popovers if you add later) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

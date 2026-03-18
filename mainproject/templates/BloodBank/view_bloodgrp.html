@@ -1,0 +1,148 @@
+{% extends 'Bloodbank/home.html' %}
+{% block body %}
+
+<style>
+    .table-container {
+        width: 80%;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #c0392b;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: #e74c3c;
+        color: white;
+        padding: 12px;
+        text-align: center;
+    }
+
+    td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #f9f9f9;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        border-radius: 4px;
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+        display: inline-block;
+    }
+
+    .btn-update {
+        background-color: #3498db;
+    }
+
+    .btn-update:hover {
+        background-color: #2980b9;
+    }
+
+    .btn-add {
+        background-color: #27ae60;
+        margin-bottom: 15px;
+    }
+
+    .btn-add:hover {
+        background-color: #1e8449;
+    }
+
+    .status-available {
+        color: green;
+        font-weight: bold;
+    }
+
+    .status-out {
+        color: red;
+        font-weight: bold;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 15px;
+        color: gray;
+        font-weight: bold;
+    }
+ .message {
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .success {
+            color: green;
+        }
+</style>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+<div class="table-container">
+
+    <h2>My Blood Group Stock</h2>
+
+
+    <table>
+        <tr>
+            <th>Blood Group</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+
+        {% if data %}
+            {% for i in data %}
+            <tr>
+                <td>{{ i.blood_grp }}</td>
+                <td>{{ i.quantity }}</td>
+                <td>
+                    {% if i.quantity|add:0 > 0 %}
+                        <span class="status-available">Available</span>
+                    {% else %}
+                        <span class="status-out">Out of Stock</span>
+                    {% endif %}
+                </td>
+                <td>
+    {% if i.quantity|add:0 > 0 %}
+        <a href="/myapp/bloodbank_update_quantity/{{ i.id }}"
+           class="btn btn-update">
+            Update Quantity
+        </a>
+    {% else %}
+        <button class="btn btn-update disabled-btn" disabled>
+            Update Quantity
+        </button>
+    {% endif %}
+</td>
+
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="4" class="no-data">No blood groups added yet</td>
+            </tr>
+        {% endif %}
+    </table>
+
+</div>
+
+{% endblock %}

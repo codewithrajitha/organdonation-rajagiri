@@ -1,0 +1,99 @@
+{% extends 'hospital/hospitalhome.html' %}
+{% block body %}
+
+<style>
+    .form-container {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        font-family: Arial, sans-serif;
+    }
+
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #c0392b;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus {
+        border-color: #c0392b;
+        outline: none;
+        box-shadow: 0 0 5px rgba(192, 57, 43, 0.3);
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #c0392b;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background-color: #a93226;
+    }
+
+    body {
+        background-color: #f4f6f9;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Edit Blood Bank</h2>
+
+    <form action="/myapp/hospital_edit_bloodbank_post/" method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ data.id }}">
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ data.name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ data.phone }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ data.email }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location" value="{{ data.location }}" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Update Blood Bank</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'hospital/hospitalhome.html' %}
+{% block body %}
+
+<style>
+    .form-container {
+        width: 50%;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #c0392b;
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    input:focus {
+        border-color: #e74c3c;
+        outline: none;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 10px;
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    .btn-submit:hover {
+        background-color: #c0392b;
+    }
+  .message {
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+</style>
+ {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+<div class="form-container">
+    <h2>Add Charity</h2>
+
+    <form action="/myapp/hospital_add_charity_post/"
+          method="POST"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <!-- Name Validation -->
+        <label>Name</label>
+        <input type="text"
+               name="name"
+               required
+               pattern="[A-Za-z ]{3,30}"
+               title="Name should contain only letters and spaces (3-30 characters)">
+
+        <!-- Phone Validation -->
+        <label>Phone</label>
+        <input type="text"
+               name="phone"
+               required
+               pattern="[0-9]{10}"
+               maxlength="10"
+               title="Phone number must be exactly 10 digits">
+
+        <!-- Amount Validation -->
+        <label>Amount</label>
+        <input type="number"
+               name="amount"
+               required
+               min="1"
+               title="Amount must be greater than 0">
+
+        <!-- Email Validation -->
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               required
+               title="Enter a valid email address">
+
+        <!-- Photo Validation -->
+        <label>Photo</label>
+        <input type="file"
+               name="photo"
+               required
+               accept="image/png, image/jpeg, image/jpg"
+               title="Upload JPG or PNG image only">
+
+        <button type="submit" class="btn-submit">Add Charity</button>
+
+    </form>
+</div>
+
+{% endblock %}

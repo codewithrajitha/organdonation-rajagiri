@@ -1,0 +1,149 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Hospital</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(
+                120deg,
+                rgba(30, 80, 120, 0.9),
+                rgba(40, 120, 90, 0.9)
+            ),
+            url("https://images.unsplash.com/photo-1588776814546-1ffcf47267a5");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.96);
+            width: 460px;
+            padding: 45px 42px 40px;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 11px 12px;
+            margin-bottom: 18px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ff6a5b, #ff8978);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #map {
+            height: 300px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<form action="/myapp/hospital_update_profile_post/" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Email</label>
+    <input type="text" name="email" required value="{{ data.email }}">
+
+    <label>Name</label>
+    <input type="text" name="name" required value="{{ data.name }}">
+
+    <label>Phone</label>
+    <input type="text" name="phone" required value="{{ data.phone }}">
+
+    <label>District</label>
+    <input type="text" name="district" required value="{{ data.district }}">
+
+    <label>Area</label>
+    <input type="text" name="area" required value="{{ data.area }}">
+
+    <label>Place</label>
+    <input type="text" name="place" required value="{{ data.place }}">
+
+    <label>Photo</label>
+    <a href="{{ data.photo.url }}">View</a>
+    <input type="file" name="photo">
+    <label>Select Location</label>
+    <div id="map"></div>
+
+    <label>Longitude</label>
+    <input type="text" name="longitude" id="longitude" readonly required value="{{ data.longitude }}">
+
+    <label>Latitude</label>
+    <input type="text" name="latitude" id="latitude" readonly required value="{{ data.latitude }}">
+
+    <input type="submit" value="UPDATE">
+</form>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    var defaultLat = {{ data.latitude|default:"20.5937" }};
+    var defaultLng = {{ data.longitude|default:"78.9629" }};
+
+    var map = L.map('map').setView([defaultLat, defaultLng], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    var marker = L.marker([defaultLat, defaultLng]).addTo(map);
+
+    document.getElementById("latitude").value = defaultLat;
+    document.getElementById("longitude").value = defaultLng;
+
+    map.on('click', function(e) {
+        var lat = e.latlng.lat;
+        var lng = e.latlng.lng;
+
+        document.getElementById("latitude").value = lat;
+        document.getElementById("longitude").value = lng;
+
+        map.removeLayer(marker);
+        marker = L.marker([lat, lng]).addTo(map);
+    });
+</script>
+
+</body>
+</html>

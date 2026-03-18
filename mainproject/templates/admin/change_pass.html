@@ -1,0 +1,21 @@
+{% extends 'admin/adminhome.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form>
+    <label>current_pass</label>
+    <input type="password" placeholder="current_pass" name="current_pass" required><br>
+    <label>new password</label>
+    <input type="password" placeholder="new_pass" name="new_pass" required>
+    <label>confirm_password</label>
+    <input type="password" placeholder="confirm_pass" name="confirm_pass" required>
+    <button type="submit">Login</button>
+</form>
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'hospital/hospitalhome.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+          .message {
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    </style>
+</head>
+<body>
+ {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+<table border="1">
+    <tr>
+        <td>user</td>
+        <td>amount</td>
+        <td>date</td>
+    </tr>
+ {% for i in data %}
+    <tr>
+        <td>{{ i.USER.name }},{{ i.USER.phone }}</td>
+        <td>{{ i.amount }}</td>
+        <td>{{ i.date }}</td>
+    <td>
+            <a href="/myapp/hospital_edit_donation_get/{{ i.id }}">edit</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+
+{% endblock %}

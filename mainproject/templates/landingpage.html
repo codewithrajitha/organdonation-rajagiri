@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Unicare - Multi-User Login Portal</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #2a6e8a;
+            --secondary-color: #1a4d68;
+            --accent-color: #e63946;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+        }
+
+        .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .login-container {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .login-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .login-body {
+            padding: 40px;
+        }
+
+        .user-type-selector {
+            margin-bottom: 30px;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            background: white;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .user-type-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .user-type-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 110, 138, 0.2);
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(42, 110, 138, 0.25);
+        }
+
+        .input-group-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-weight: 600;
+            border-radius: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(42, 110, 138, 0.3);
+            color: white;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        .features-section {
+            background: white;
+            padding: 60px 0;
+            border-radius: 20px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--secondary-color), #0d3a5c);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-heading:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../../static/admin/images/bg_1.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .login-body {
+                padding: 30px 20px;
+            }
+
+            .user-type-btn {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-heartbeat me-2"></i>Unicare
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Every Organ. Every Second. Every Life</h1>
+            <p class="hero-subtitle">Be Part of Life-Saving Chain - A Verified Platform For Organ Allocation</p>
+            <div class="mt-4">
+                <a href="#" class="btn btn-light btn-lg px-5 me-3">Contribute to Saving Lives</a>
+                <a href="#" class="btn btn-outline-light btn-lg px-5">
+                    <i class="fas fa-play me-2"></i>Watch Our Video
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section class="login-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="login-card">
+                        <div class="row g-0">
+                            <!-- Login Form -->
+                            <div class="col-lg-7">
+                                <div class="login-body">
+                                    <h3 class="text-center mb-4" style="color: var(--primary-color);">Secure Login Portal</h3>
+                                    <p class="text-center mb-5">Select your user type and enter your credentials to access the system</p>
+
+                                    <!-- Login Form -->
+                                    <form action="/myapp/login_post/" method="post" id="loginForm">
+                                        <div class="mb-4">
+                                            <label for="username" class="form-label fw-bold">Username</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-user"></i>
+                                                </span>
+                                                <input type="text" class="form-control" id="username" name="username" placeholder="Enter your username" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label for="password" class="form-label fw-bold">Password</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-lock"></i>
+                                                </span>
+                                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+                                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                                <label class="form-check-label" for="rememberMe">
+                                                    Remember me
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-grid mb-3">
+                                            <button type="submit" class="btn btn-login">
+                                                <i class="fas fa-sign-in-alt me-2"></i>Login to System
+                                            </button>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <a href="#" class="forgot-password">Forgot Password?</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Welcome Info -->
+                            <div class="col-lg-5 d-none d-lg-block">
+                                <div class="login-header h-100 d-flex flex-column justify-content-center">
+                                    <div>
+                                        <i class="fas fa-heartbeat fa-4x mb-4"></i>
+                                        <h2>Welcome Back</h2>
+                                        <p class="mb-4">Access your personalized dashboard to manage healthcare services and save lives.</p>
+
+                                        <div class="mt-4">
+                                            <div class="d-flex align-items-center mb-3">
+                                                <i class="fas fa-check-circle me-3"></i>
+                                                <span>Secure & Encrypted Login</span>
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <i class="fas fa-check-circle me-3"></i>
+                                                <span>Role-Based Access Control</span>
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <i class="fas fa-check-circle me-3"></i>
+                                                <span>24/7 System Availability</span>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-check-circle me-3"></i>
+                                                <span>Real-time Data Synchronization</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <div class="container">
+                    <div class="row text-center mb-5">
+                        <div class="col-lg-8 mx-auto">
+                            <h2 class="mb-3" style="color: var(--primary-color);">Why Choose Unicare?</h2>
+                            <p class="lead">A comprehensive healthcare management platform designed for efficiency and transparency</p>
+                        </div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h5>Secure Platform</h5>
+                                <p>Military-grade encryption and secure authentication for all user data</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h5>Fast Processing</h5>
+                                <p>Real-time organ matching and allocation system for urgent cases</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h5>Transparent Tracking</h5>
+                                <p>Complete visibility into organ allocation and utilization process</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <h5>Multi-Stakeholder</h5>
+                                <p>Seamless integration between hospitals, blood banks, and charities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <h2 class="footer-heading">Unicare</h2>
+                    <p class="mb-4">A comprehensive healthcare platform connecting hospitals, blood banks, and charitable organizations to save lives through efficient organ and blood management.</p>
+                    <div class="social-icons mb-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <a href="#" class="btn btn-outline-light">Donate Now</a>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h2 class="footer-heading">Quick Links</h2>
+                    <ul class="list-unstyled">
+                        <li><a href="adminhome.html" class="text-white text-decoration-none py-2 d-block">Home</a></li>
+                        <li><a href="/myapp/admin_view_hospital/" class="text-white text-decoration-none py-2 d-block">Hospitals</a></li>
+                        <li><a href="/myapp/admin_view_bloodbank/" class="text-white text-decoration-none py-2 d-block">Blood Banks</a></li>
+                        <li><a href="/myapp/admin_view_charity/" class="text-white text-decoration-none py-2 d-block">Charities</a></li>
+                        <li><a href="/myapp/admin_view_complaint" class="text-white text-decoration-none py-2 d-block">Complaints</a></li>
+                        <li><a href="/myapp/admin_view_feedback" class="text-white text-decoration-none py-2 d-block">Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-12">
+                    <h2 class="footer-heading">Contact Information</h2>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-map-marker-alt me-3 mt-1"></i>
+                        <span>203 Healthcare Street, Medical District, San Francisco, CA 94107</span>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-phone me-3 mt-1"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-envelope me-3 mt-1"></i>
+                        <span>support@unicarehealth.com</span>
+                    </div>
+                    <div class="d-flex">
+                        <i class="fas fa-clock me-3 mt-1"></i>
+                        <span>24/7 Emergency Support Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-12 text-center copyright">
+                    <p class="mb-0">&copy; <script>document.write(new Date().getFullYear());</script> Unicare Healthcare Platform. All rights reserved.</p>
+                    <p class="mb-0">Designed with <i class="fas fa-heart text-danger"></i> for better healthcare management</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{#    <script>#}
+{#        // User type selection#}
+{#        document.querySelectorAll('.user-type-btn').forEach(button => {#}
+{#            button.addEventListener('click', function() {#}
+{#                document.querySelectorAll('.user-type-btn').forEach(btn => {#}
+{#                    btn.classList.remove('active');#}
+{#                });#}
+{#                this.classList.add('active');#}
+{##}
+{#                // Update form action based on selected user type#}
+{#                const userType = this.getAttribute('data-type');#}
+{#                const form = document.getElementById('loginForm');#}
+{#                form.action = `/myapp/login_${userType}_post/`;#}
+{#            });#}
+{#        });#}
+{##}
+{#        // Toggle password visibility#}
+{#        document.getElementById('togglePassword').addEventListener('click', function() {#}
+{#            const passwordInput = document.getElementById('password');#}
+{#            const icon = this.querySelector('i');#}
+{##}
+{#            if (passwordInput.type === 'password') {#}
+{#                passwordInput.type = 'text';#}
+{#                icon.classList.remove('fa-eye');#}
+{#                icon.classList.add('fa-eye-slash');#}
+{#            } else {#}
+{#                passwordInput.type = 'password';#}
+{#                icon.classList.remove('fa-eye-slash');#}
+{#                icon.classList.add('fa-eye');#}
+{#            }#}
+{#        });#}
+{##}
+{#        // Form submission#}
+{#        document.getElementById('loginForm').addEventListener('submit', function(e) {#}
+{#            e.preventDefault();#}
+{##}
+{#            const username = document.getElementById('username').value;#}
+{#            const password = document.getElementById('password').value;#}
+{##}
+{#            if (!username || !password) {#}
+{#                alert('Please fill in all required fields');#}
+{#                return;#}
+{#            }#}
+{##}
+{#            // Show loading state#}
+{#            const submitBtn = this.querySelector('button[type="submit"]');#}
+{#            const originalText = submitBtn.innerHTML;#}
+{#            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Logging in...';#}
+{#            submitBtn.disabled = true;#}
+{##}
+{#            // Simulate API call#}
+{#            setTimeout(() => {#}
+{#                // In real implementation, this would be an actual form submission#}
+{#                // this.submit();#}
+{##}
+{#                // For demo purposes, show success message#}
+{#                alert('Login successful! Redirecting to dashboard...');#}
+{##}
+{#                // Reset button#}
+{#                submitBtn.innerHTML = originalText;#}
+{#                submitBtn.disabled = false;#}
+{##}
+{#                // Redirect to dashboard (simulated)#}
+{#                window.location.href = "dashboard.html";#}
+{#            }, 1500);#}
+{#        });#}
+{##}
+{#        // Initialize tooltips#}
+{#        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));#}
+{#        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {#}
+{#            return new bootstrap.Tooltip(tooltipTriggerEl);#}
+{#        });#}
+{#    </script>#}
+</body>
+</html>

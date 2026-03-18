@@ -1,0 +1,126 @@
+{#{% extends 'hospital/hospitalhome.html' %}#}
+{##}
+{##}
+{#{% block body %}#}
+{#<body>#}
+{#<form method="post" action="/myapp/hospital_edit_organ_post/">#}
+{#    {% csrf_token %}#}
+{##}
+{#    Organ Name <br>#}
+{#    <input type="text" name="organ_name" value="{{data.organ_name}}" required><br><br>#}
+{##}
+{#    Details <br>#}
+{#    <textarea name="details" required>{{data.details}}</textarea><br><br>#}
+{##}
+{#    <button type="submit">Update Organ</button>#}
+{#</form>#}
+{#</body>#}
+{#{% endblock %}#}
+
+
+{% extends 'hospital/hospitalhome.html' %}
+
+{% block body %}
+<div class="container py-5 my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10 col-sm-12">
+            <!-- Card Container -->
+            <div class="card shadow-lg border-0 rounded-lg">
+                <!-- Red Header -->
+                <div class="card-header bg-danger text-white text-center py-4" style="border-radius: 15px 15px 0 0 !important;">
+                    <h3 class="mb-2 font-weight-bold">
+                        <i class="fa fa-edit mr-2"></i>Edit Organ Details
+                    </h3>
+                    <p class="mb-0 opacity-90">Update organ information for availability</p>
+                </div>
+
+                <!-- Form Body -->
+                <div class="card-body p-5">
+                    <form method="post" action="/myapp/hospital_edit_organ_post/">
+                        {% csrf_token %}
+
+                        <!-- Organ Name Field -->
+                        <div class="form-group mb-4">
+                            <label class="font-weight-bold text-dark mb-2">
+                                <i class="fa fa-heartbeat text-danger mr-1"></i>
+                                Organ Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   class="form-control form-control-lg rounded-pill py-3 border-danger"
+                                   name="organ_name"
+                                   value="{{data.organ_name|default:''}}"
+                                   placeholder="Enter organ name (Kidney, Liver, Heart...)"
+                                   required>
+                        </div>
+
+                        <!-- Details Field -->
+                        <div class="form-group mb-5">
+                            <label class="font-weight-bold text-dark mb-2">
+                                <i class="fa fa-info-circle text-danger mr-1"></i>
+                                Details / Description <span class="text-danger">*</span>
+                            </label>
+                            <textarea name="details"
+                                      class="form-control rounded-3 border-danger"
+                                      rows="6"
+                                      placeholder="Describe organ condition, availability, donor info..."
+                                      required>{{data.details|default:''}}</textarea>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-danger btn-lg px-5 py-3 font-weight-bold rounded-pill shadow-lg">
+                                <i class="fa fa-save mr-2"></i>
+                                Update Organ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Red Footer Accent -->
+                <div class="card-footer bg-gradient-danger text-center py-3 rounded-bottom" style="background: linear-gradient(135deg, #dc3545, #c82333) !important;">
+                    <small class="text-white">
+                        <i class="fa fa-lock mr-1"></i>
+                        Secure • Fast • Reliable
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Custom Red Theme Enhancements */
+.bg-danger {
+    background: linear-gradient(135deg, #dc3545, #c82333) !important;
+}
+.bg-gradient-danger {
+    background: linear-gradient(135deg, #dc3545, #b02a37, #c82333) !important;
+}
+.border-danger {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15) !important;
+}
+.form-control:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+.card {
+    box-shadow: 0 20px 40px rgba(220, 53, 69, 0.15) !important;
+}
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(220, 53, 69, 0.4) !important;
+}
+.rounded-pill {
+    border-radius: 50px !important;
+}
+.shadow-lg {
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+}
+</style>
+{% endblock %}

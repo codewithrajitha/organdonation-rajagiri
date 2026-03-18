@@ -1,0 +1,126 @@
+{% extends 'hospital/hospitalhome.html' %}
+{% block body %}
+
+<style>
+    .form-container {
+        width: 40%;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #c0392b;
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    input:focus {
+        border-color: #e74c3c;
+        outline: none;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 10px;
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover {
+        background-color: #c0392b;
+    }
+
+    .message {
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    @media screen and (max-width: 768px) {
+        .form-container {
+            width: 90%;
+        }
+    }
+</style>
+
+<div class="form-container">
+    <h2>Change Password</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form action="/myapp/change_password_post/" method="post" onsubmit="return validatePassword()">
+        {% csrf_token %}
+
+        <label>Current Password</label>
+        <input type="password" name="current_pass" required>
+
+        <label>New Password</label>
+        <input type="password"
+               name="new_pass"
+               id="new_pass"
+               required
+               pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,}$"
+               title="Password must be at least 6 characters long and include at least one letter and one number">
+
+        <label>Confirm Password</label>
+        <input type="password"
+               name="confirm_pass"
+               id="confirm_pass"
+               required>
+
+        <button type="submit" class="btn-submit">Change Password</button>
+    </form>
+</div>
+
+<script>
+function validatePassword() {
+    var newPass = document.getElementById("new_pass").value;
+    var confirmPass = document.getElementById("confirm_pass").value;
+
+    if (newPass !== confirmPass) {
+        alert("New Password and Confirm Password must match!");
+        return false;
+    }
+    return true;
+}
+</script>
+
+{% endblock %}

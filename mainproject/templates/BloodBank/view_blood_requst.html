@@ -1,0 +1,120 @@
+{% extends 'Bloodbank/home.html' %}
+{% block body %}
+
+<style>
+.table-container {
+    width: 90%;
+    margin: 40px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #e74c3c;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.btn {
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 13px;
+}
+
+.btn-accept {
+    background-color: #27ae60;
+}
+
+.btn-reject {
+    background-color: #e74c3c;
+}
+
+.status-pending {
+    color: orange;
+    font-weight: bold;
+}
+
+.status-accepted {
+    color: green;
+    font-weight: bold;
+}
+
+.status-rejected {
+    color: red;
+    font-weight: bold;
+}
+ .message {
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .success {
+            color: green;
+        }
+</style>
+
+<div class="table-container">
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <h2>Blood Requests</h2>
+
+    <table>
+        <tr>
+            <th>User</th>
+            <th>Blood Group</th>
+            <th>Date</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for i in data %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ i.Blood_grp.blood_grp }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.phone }}<br>{{ i.email }}</td>
+
+            <td>
+                {% if i.status == "Pending" %}
+                    <span class="status-pending">Pending</span>
+                {% elif i.status == "Accepted" %}
+                    <span class="status-accepted">Accepted</span>
+                {% else %}
+                    <span class="status-rejected">Rejected</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if i.status == "Pending" %}
+                    <a href="/myapp/accept_request/{{ i.id }}" class="btn btn-accept">Accept</a>
+                    <a href="/myapp/reject_request/{{ i.id }}" class="btn btn-reject">Reject</a>
+                {% else %}
+                    ---
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

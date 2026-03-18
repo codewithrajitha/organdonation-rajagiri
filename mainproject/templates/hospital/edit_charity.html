@@ -1,0 +1,109 @@
+{% extends 'hospital/hospitalhome.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Charity</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+{#            padding: 40px;#}
+        }
+
+        .form-container {
+            width: 50%;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #c0392b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input:focus {
+            border-color: #e74c3c;
+            outline: none;
+        }
+
+        img {
+            margin-top: 10px;
+            border-radius: 5px;
+            height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Edit Charity</h2>
+    <form action="/myapp/hospital_edit_charity_post/" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="hidden" name="id" value="{{ data.id }}">
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ data.name }}" required
+               pattern="[A-Za-z ]{3,30}"
+               title="Name should contain only letters and spaces (3-30 characters)">
+
+        <label>Amount</label>
+        <input type="number" name="amount" value="{{ data.amount }}" required min="1"
+               title="Amount must be greater than 0">
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ data.phone }}" required
+               pattern="[0-9]{10}" maxlength="10"
+               title="Phone must be exactly 10 digits">
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ data.email }}" required
+               title="Enter a valid email address">
+
+        <label>Photo</label>
+        <img src="/media/{{ data.photo }}" alt="Existing Photo">
+        <input type="file" name="photo" accept="image/png, image/jpeg, image/jpg">
+
+        <button type="submit" class="btn-submit">Update</button>
+    </form>
+</div>
+
+</body>
+</html>
+
+{% endblock %}
